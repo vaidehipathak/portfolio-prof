@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vaidehi Pathak</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       BOOT SCREEN
+  ════════════════════════════════════════════ -->
+  <div id="boot">
+    <div class="boot-flake">❄</div>
+    <div class="boot-logo">PORTFOLIO<span></span></div>
+    <div class="boot-sub">// Vaidehi Pathak</div>
+    <div class="boot-log" id="bootLog"></div>
+    <div class="boot-bar-wrap">
+      <div class="boot-bar" id="bootBar"></div>
+    </div>
+    <div class="boot-pct" id="bootPct">0%</div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       AMBIENT LAYER — FROST + PARTICLES
+  ════════════════════════════════════════════ -->
+  <div class="frost-overlay">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="fb"><feGaussianBlur stdDeviation="0.7"/></filter>
+        <radialGradient id="ctl" cx="0%" cy="0%" r="35%">
+          <stop offset="0%" stop-color="rgba(180,230,255,0.10)"/>
+          <stop offset="100%" stop-color="transparent"/>
+        </radialGradient>
+        <radialGradient id="ctr" cx="100%" cy="0%" r="22%">
+          <stop offset="0%" stop-color="rgba(150,210,245,0.06)"/>
+          <stop offset="100%" stop-color="transparent"/>
+        </radialGradient>
+      </defs>
+      <rect x="0" y="0" width="1440" height="900" fill="url(#ctl)"/>
+      <rect x="0" y="0" width="1440" height="900" fill="url(#ctr)"/>
+      <!-- Ice vein cracks — top-left corner -->
+      <g opacity="0.38" filter="url(#fb)" stroke="rgba(180,230,255,0.55)" stroke-width="0.6" fill="none">
+        <path d="M0,0 L128,90 L84,168 L168,126 L208,230"/>
+        <path d="M0,0 L94,138 L144,104 L114,208 L185,175"/>
+        <path d="M0,24 L74,96 L104,74 L134,155"/>
+        <path d="M34,0 L64,84 L114,64 L94,146"/>
+        <path d="M0,64 L54,104 L84,84 L64,164"/>
+        <path d="M128,90 L165,74 L195,114"/>
+        <path d="M84,168 L124,144 L155,185"/>
+        <path d="M94,138 L135,120 L158,155"/>
+      </g>
+      <!-- Ice vein cracks — top-right -->
+      <g opacity="0.24" filter="url(#fb)" stroke="rgba(160,215,255,0.42)" stroke-width="0.5" fill="none">
+        <path d="M1440,0 L1316,74 L1364,154 L1284,124"/>
+        <path d="M1440,44 L1354,104 L1394,184 L1314,164"/>
+        <path d="M1412,0 L1372,82 L1332,62"/>
+      </g>
+      <!-- Frost crystal dots -->
+      <g opacity="0.35" fill="rgba(200,240,255,0.7)">
+        <circle cx="100" cy="76" r="1.6"/>
+        <circle cx="145" cy="109" r="1.1"/>
+        <circle cx="82" cy="153" r="1.3"/>
+        <circle cx="167" cy="122" r="0.9"/>
+        <circle cx="59" cy="99" r="1.2"/>
+        <circle cx="118" cy="84" r="0.7"/>
+        <circle cx="140" cy="140" r="0.8"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="scan-line"></div>
+  <div class="particle-field" id="particles"></div>
+
+  <!-- Organic snow bank at bottom -->
+  <div class="snow-bank">
+    <svg viewBox="0 0 1200 65" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="sg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="rgba(210,238,255,0.14)"/>
+          <stop offset="100%" stop-color="rgba(170,215,255,0.18)"/>
+        </linearGradient>
+      </defs>
+      <path d="M0,65 C22,60 45,55 68,48 C88,42 95,40 115,36 C135,32 145,34 165,29 C188,24 198,27 218,22 C240,17 248,20 272,15 C298,10 308,13 328,18 C348,23 362,21 382,16 C402,11 416,14 438,9 C458,5 468,8 492,13 C518,18 528,15 548,10 C568,5 582,8 602,13 C628,18 638,15 662,10 C682,5 692,8 718,15 C742,21 752,18 778,13 C798,9 812,12 832,18 C852,25 867,22 892,18 C912,13 922,16 947,21 C967,25 977,22 1002,18 C1027,13 1042,16 1062,22 C1082,29 1092,26 1117,31 C1137,35 1152,32 1177,38 C1190,42 1200,45 1200,65 Z" fill="url(#sg)"/>
+      <path d="M0,65 C32,57 62,53 92,45 C118,38 128,41 152,37 C178,32 188,35 212,30 C242,25 252,28 278,24 C302,19 318,22 342,27 C362,31 378,28 402,23 C422,19 437,22 462,18 C487,13 497,16 522,21 C547,25 557,22 582,17 C602,13 617,16 642,21 C668,26 678,23 703,18 C723,13 738,16 762,23 C787,29 797,26 822,21 C842,17 857,20 882,27 C907,33 917,30 942,25 C962,21 977,24 1002,29 C1027,34 1042,30 1067,25 C1087,21 1102,24 1132,31 C1157,37 1177,41 1200,47 L1200,65 Z" fill="rgba(230,245,255,0.045)"/>
+    </svg>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       MAIN SHELL
+  ════════════════════════════════════════════ -->
+  <div class="shell" id="shell">
+
+    <!-- ─── SIDEBAR ─── -->
+    <aside class="sidebar">
+      <div class="logo-zone">
+        <!-- <div class="logo-tag">// node_001</div> -->
+        <div class="logo-name">VAIDEHI<br>PATHAK</div>
+        <div class="logo-role">Cyber Security ·AI  · Dev</div>
+        <div class="logo-divider"></div>
+      </div>
+
+      <div class="status-row">
+        <div class="status-dot"></div>
+        <div class="status-text">System Online</div>
+      </div>
+
+      <nav>
+        <div class="nav-label">// Navigation</div>
+        <a href="#home"            class="nav-item active" data-section="home">          <span class="nav-icon">⬡</span> Home           <span class="nav-num">01</span></a>
+        <a href="#education"       class="nav-item"        data-section="education">     <span class="nav-icon">◈</span> Education      <span class="nav-num">02</span></a>
+        <a href="#projects"        class="nav-item"        data-section="projects">      <span class="nav-icon">◫</span> Projects       <span class="nav-num">03</span></a>
+        <a href="#experience"      class="nav-item"        data-section="experience">    <span class="nav-icon">◎</span> Experience     <span class="nav-num">04</span></a>
+        <a href="#certificates"    class="nav-item"        data-section="certificates">  <span class="nav-icon">◆</span> Certificates   <span class="nav-num">05</span></a>
+        <a href="#extracurricular" class="nav-item"        data-section="extracurricular"><span class="nav-icon">◉</span> Activities    <span class="nav-num">06</span></a>
+        <a href="#contact"         class="nav-item"        data-section="contact">       <span class="nav-icon">◐</span> Contact        <span class="nav-num">07</span></a>
+        <a href="#terminal-section"class="nav-item"        data-section="terminal-section"><span class="nav-icon">▸</span> Terminal     <span class="nav-num">08</span></a>
+      </nav>
+
+      <!-- Resume Download Section -->
+      <div class="resume-zone" style="margin-top: 20px; padding: 0 10px;">
+        <a href="resume.pdf" download class="btn-ice" style="width: 100%; justify-content: center; gap: 10px;">
+          <i class="fa-solid fa-file-pdf"></i>
+          <span>DOWNLOAD RESUME</span>
+        </a>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-coords">
+          LAT: 00.0000 N<br>
+          LON: 00.0000 E<br>
+          TEMP: −18°C<br>
+          STATUS: ENCRYPTED
+        </div>
+      </div>
+    </aside>
+
+    <!-- ─── CONTENT ─── -->
+    <main class="main" id="mainContent">
+
+      <!-- ── 01 HOME ── -->
+      <section class="section" id="home">
+        <div class="hero-greeting">INITIALIZING PROFILE</div>
+        <div class="avatar-ring">🧊</div>
+        <h1 class="hero-name">VAIDEHI <span class="outline">PATHAK</span></h1>
+        <p class="hero-tagline">
+          Third Year Cyber Security Student. Red Teamer · Full-Stack Developer · AI/ML Enthusiast <br>
+          Building systems at the edge of security and machine learning.
+        </p>
+       
+        <div class="cta-row">
+          <a href="#contact" class="btn-ice">↗ Get In Touch</a>
+          <a href="#projects" class="btn-ghost">View Projects →</a>
+        </div>
+        <div class="ice-card skills-card">
+          <div class="ice-card-edge"></div>
+          <div class="section-eyebrow" style="margin-bottom:22px;">// Technical Arsenal</div>
+
+          <div class="skills-list">
+
+            <div class="skill-category">
+              <div class="skill-title">Programming & Scripting Languages</div>
+              <div class="skill-items">Java · C · Python· JS · Bash</div>
+            </div>
+
+            <div class="skill-category">
+              <div class="skill-title">Web Development</div>
+              <div class="skill-items">
+                HTML · CSS · JavaScript · Next.js · Django · PostgreSQL
+              </div>
+            </div>
+
+            <div class="skill-category">
+              <div class="skill-title">Development Tools</div>
+              <div class="skill-items">Docker · Git · GitHub</div>
+            </div>
+
+            <div class="skill-category">
+              <div class="skill-title">Cybersecurity Tools</div>
+              <div class="skill-items">
+                Wireshark · Nmap · Burp Suite · Metasploit · Kali Linux · TryHackMe (Top 3%)
+              </div>
+            </div>
+
+            <div class="skill-category">
+              <div class="skill-title">AI / ML Tools</div>
+              <div class="skill-items">
+                Google Colab · NumPy · Pandas · Matplotlib · Scikit-learn · Hugging Face
+              </div>
+            </div>
+
+            <div class="skill-category">
+              <div class="skill-title">Core Concepts</div>
+              <div class="skill-items">
+                Operating Systems · Networking · Ethical Hacking · Algorithms · DBMS
+              </div>
+            </div>
+
+            <div class="skill-category">
+              <div class="skill-title">CTF Specializations</div>
+              <div class="skill-items">
+                Reverse Engineering · OSINT · Pwn · Cryptography · Forensics
+              </div>
+            </div>
+
+            <div class="skill-category">
+              <div class="skill-title">Soft Skills</div>
+              <div class="skill-items">
+                Teamwork · Problem Solving · Analytical Thinking · Research · Time Management
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ── 02 EDUCATION ── -->
+      <section class="section" id="education">
+        <div class="section-eyebrow">// 02 — Academic Formation</div>
+        <h2 class="section-title">Edu<span>cation</span></h2>
+        <div class="section-divider"></div>
+
+        <div class="ice-card">
+          <div class="ice-card-edge"></div>
+          <div class="edu-card">
+            <div class="edu-year">2023–2027</div>
+            <div>
+              <div class="edu-degree">B.Tech Cyber Security with Honours in Artificial Intelligence and Machine Learning</div>
+              <div class="edu-school">Mumbai University — Mumbai, India</div>
+              <div class="edu-desc">Shah and Anchor Kutchhi Engineering College, Chembur. CGPA (upto sem 5): 9.83</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ice-card">
+          <div class="ice-card-edge"></div>
+          <div class="edu-card">
+            <div class="edu-year">Completed: 2023</div>
+            <div>
+              <div class="edu-degree">Secondary Education (10th & 12th Grade)</div>
+              <div class="edu-school">North Point School — Mumbai, India</div>
+              <div class="edu-desc">10th ICSE: 96.2% ; 12th ISC: 88.5%. Mathematics, physics, chemistry and computer science(JAVA) focus</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── 03 PROJECTS ── -->
+      <section class="section section-top" id="projects">
+        <div class="section-eyebrow">// 03 — Field Operations</div>
+        <h2 class="section-title">Pro<span>jects</span></h2>
+        <div class="section-divider"></div>
+<!-- CCTV Hackathon —- -->
+  <div class="ice-card project-card hackathon-card">
+    <div class="ice-card-edge"></div>
+    <div class="hackathon-body">
+      <div class="hackathon-left">
+        <div class="project-header">
+          <div class="project-badge badge-amber">⬡ Hackathon · Defence</div>
+          <span class="project-num">01</span>
+        </div>
+        <div class="project-name">Cyber Defence for CCTV Infrastructure</div>
+        <div class="project-desc">Secured Top 10 Finalist at the CCTV Surveillance Security & Forensics Hackathon 2.0, organized by BPRD, NCRB, CyberPeace Foundation, and Ministry of Home Affairs (GoI) — New Delhi. Selected from 750+ teams, advanced to national finale in New Delhi.</div>
+        <ul class="project-features">
+          <li>VPN/TLS-secured communication & IDS/IPS implementation</li>
+          <li>Role-Based Access Control (RBAC) & Zero-Trust architecture</li>
+          <li>Secure firmware mechanisms & threat intelligence integration</li>
+          <li>Mock attack simulations with custom-built defensive tools</li>
+        </ul>
+        <div class="tech-stack">
+          <span class="tech-pill">Zero Trust</span><span class="tech-pill">IDS/IPS</span><span class="tech-pill">VPN/TLS</span><span class="tech-pill">RBAC</span><span class="tech-pill">Threat Intel</span>
+        </div>
+      </div>
+      <div class="hackathon-right">
+        <span class="hackathon-trophy">🏆</span>
+        <div class="hackathon-rank">TOP 10</div>
+        <div class="hackathon-rank-sub">Finalist</div>
+        <div class="hackathon-teams">750+<br>Teams<br>Nationwide</div>
+        <div class="hackathon-prize">💰 ₹10,000 Consolation Prize</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- The Phishers — Full Width -->
+<div class="ice-card project-card hackathon-card">
+  <div class="ice-card-edge"></div>
+  <div class="hackathon-body">
+    <div class="hackathon-left">
+      <div class="project-header">
+        <div class="project-badge badge-cyan">⬡ AI · Security</div>
+        <span class="project-num">02</span>
+      </div>
+      <div class="project-name">The Phishers</div>
+      <div class="project-desc">
+        End-to-end phishing detection and response platform. AI-based URL classification, visual inspection, and continuous monitoring to evaluate suspicious websites at scale.
+        Secured Top 10 finalist at iDEA Hackathon 2024 (Union Bank of India), out of 40+ teams nationwide.
+      </div>
+      <ul class="project-features">
+        <li>Risk scoring & automated verdict generation</li>
+        <li>Email-based takedown workflows</li>
+        <li>Centralized investigation dashboard</li>
+        <li>Full lifecycle: detection → escalation</li>
+      </ul>
+      <div class="tech-stack">
+        <span class="tech-pill">Next.js</span>
+        <span class="tech-pill">Django</span>
+        <span class="tech-pill">ML</span>
+        <span class="tech-pill">PostgreSQL</span>
+        <span class="tech-pill">REST API</span>
+      </div>
+    </div>
+    <div class="hackathon-right">
+      <span class="hackathon-trophy">🏆</span>
+      <div class="hackathon-rank">TOP 10</div>
+      <div class="hackathon-rank-sub">Finalist</div>
+      <div class="hackathon-teams">40+<br>Teams<br>Nationwide</div>
+    </div>
+  </div>
+</div>
+
+        <div class="projects-grid">
+  <!-- Swiss Army Knife -->
+  <div class="ice-card project-card">
+    <div class="ice-card-edge"></div>
+    <div class="project-header">
+      <div class="project-badge badge-red">⬡ Red Team · OSINT</div>
+      <span class="project-num">03</span>
+    </div>
+    <div class="project-name">Swiss Army Knife</div>
+    <div class="project-desc">Modular cybersecurity toolkit for OSINT, reconnaissance, and red teaming. Plug-in architecture enables seamless integration for advanced offensive security workflows.</div>
+    <ul class="project-features">
+      <li>Information gathering & recon modules</li>
+      <li>CTF utilities & network scanning</li>
+      <li>Extensible plug-in architecture</li>
+      <li>Built for scalable offensive operations</li>
+    </ul>
+    <div class="tech-stack">
+      <span class="tech-pill">Python</span><span class="tech-pill">Django</span><span class="tech-pill">Nmap</span><span class="tech-pill">OSINT APIs</span>
+    </div>
+  </div>
+
+  <!-- AwareX -->
+  <div class="ice-card project-card">
+    <div class="ice-card-edge"></div>
+    <div class="project-header">
+      <div class="project-badge badge-blue">⬡ AI · Education</div>
+      <span class="project-num">04</span>
+    </div>
+    <div class="project-name">AwareX</div>
+    <div class="project-desc">AI awareness and security education platform. Educates users on AI systems, cybersecurity risks, and ethical implications through interactive learning and real tooling.</div>
+    <ul class="project-features">
+      <li>Interactive AI risk analysis modules</li>
+      <li>Deepfake & manipulated media awareness</li>
+      <li>Privacy and AI misuse detection concepts</li>
+      <li>Awareness-first for students & educators</li>
+    </ul>
+    <div class="tech-stack">
+      <span class="tech-pill">React</span><span class="tech-pill">Node.js</span><span class="tech-pill">AI APIs</span><span class="tech-pill">PostgreSQL</span>
+    </div>
+  </div>
+
+  <!-- GuardRailX -->
+  <div class="ice-card project-card">
+    <div class="ice-card-edge"></div>
+    <div class="project-header">
+      <div class="project-badge badge-purple">⬡ AI Safety · LLM</div>
+      <span class="project-num">05</span>
+    </div>
+    <div class="project-name">GuardRailX</div>
+    <div class="project-desc">Modular AI governance framework acting as a safety layer between users and LLMs. Evaluates every interaction across five risk vectors, takes deterministic action: ALLOW, SANITIZE, or BLOCK.</div>
+    <ul class="project-features">
+      <li>Prompt injection & jailbreak detection</li>
+      <li>PII leakage, toxicity & bias evaluation</li>
+      <li>Full Safety Trace logging for auditing</li>
+      <li>Trust Dashboard with measurable safety metrics</li>
+    </ul>
+    <div class="tech-stack">
+      <span class="tech-pill">Python</span><span class="tech-pill">FastAPI</span><span class="tech-pill">LLM APIs</span><span class="tech-pill">Policy Engine</span>
+    </div>
+  </div>
+
+</div>
+      </section>
+
+      <!-- ── 04 EXPERIENCE ── -->
+      <section class="section" id="experience">
+        <div class="section-eyebrow">// 04 — Operational History</div>
+        <h2 class="section-title">Exper<span>ience</span></h2>
+        <div class="section-divider"></div>
+        <div class="timeline">
+
+          <!-- CyberAries -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="ice-card">
+              <div class="ice-card-edge"></div>
+              <div class="exp-role">Red Team Intern</div>
+              <div class="exp-company">CyberAries Pvt Ltd</div>
+              <div class="exp-period">FEB 2026 — PRESENT · Remote</div>
+              <div class="exp-desc">
+                Engaging in offensive security operations including reconnaissance, exploitation testing,
+                and vulnerability validation. Assisted in simulated attack scenarios and contributed
+                to structured red team reporting workflows.
+              </div>
+            </div>
+          </div>
+
+          <!-- Maharashtra Cyber -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="ice-card">
+              <div class="ice-card-edge"></div>
+              <div class="exp-role">Cyber Security Intern</div>
+              <div class="exp-company">Maharashtra Cyber</div>
+              <div class="exp-period">JAN 2026 — PRESENT · On-Site</div>
+              <div class="exp-desc">
+                Working on real-world cybersecurity operations and security analysis in a government cyber cell environment.
+              </div>
+            </div>
+          </div>
+
+          <!-- GDGoC -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="ice-card">
+              <div class="ice-card-edge"></div>
+              <div class="exp-role">Technical Head</div>
+              <div class="exp-company">GDGoC — Google Developer Group On Campus, SAKEC</div>
+              <div class="exp-period">SEP 2025 — PRESENT</div>
+              <div class="exp-desc">
+                Leading technical initiatives, organizing development and
+                workshops, and driving innovation within the campus developer community.
+              </div>
+            </div>
+          </div>
+
+          <!-- CyberPeace -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="ice-card">
+              <div class="ice-card-edge"></div>
+              <div class="exp-role">Project Intern</div>
+              <div class="exp-company">CyberPeace Foundation</div>
+              <div class="exp-period">AUG 2025 — PRESENT · Remote</div>
+              <div class="exp-desc">
+                Contributed to cybersecurity awareness and research-driven initiatives.
+                Worked on structured security project as project lead and collaborative analysis tasks.
+              </div>
+            </div>
+          </div>
+
+          <!-- DeepCytes -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="ice-card">
+              <div class="ice-card-edge"></div>
+              <div class="exp-role">Red Team Analyst (Intern)</div>
+              <div class="exp-company">DeepCytes Cyber Labs (UK)</div>
+              <div class="exp-period">JUL 2025 — DEC 2025 · Hybrid</div>
+              <div class="exp-desc">
+                Conducted client-side Vulnerability Assessment and Penetration Testing (VAPT)
+                on web applications. Identified security weaknesses, documented findings in
+                professional reports, and gained hands-on experience with ethical offensive
+                testing methodologies.
+              </div>
+            </div>
+          </div>
+
+          <!-- Google AI/ML -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="ice-card">
+              <div class="ice-card-edge"></div>
+              <div class="exp-role">AI/ML Virtual Intern</div>
+              <div class="exp-company">Google for Developers</div>
+              <div class="exp-period">OCT 2024 — DEC 2024 · Remote</div>
+              <div class="exp-desc">
+                Completed structured AI/ML modules covering model development,
+                evaluation techniques, and applied machine learning workflows.
+              </div>
+            </div>
+          </div>
+
+          <!-- Palo Alto -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="ice-card">
+              <div class="ice-card-edge"></div>
+              <div class="exp-role">Cybersecurity Virtual Intern</div>
+              <div class="exp-company">Palo Alto Networks</div>
+              <div class="exp-period">JUL 2024 — SEP 2024 · Remote</div>
+              <div class="exp-desc">
+                Completed structured cybersecurity training modules focused on
+                network security fundamentals, threat detection concepts,
+                and enterprise security practices.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ── 05 CERTIFICATES ── -->
+      <section class="section" id="certificates">
+        <div class="section-eyebrow">// 05 — Verified Credentials</div>
+        <h2 class="section-title">Certifi<span>cates</span></h2>
+        <div class="section-divider"></div>
+        <div class="cert-grid">
+
+  <!-- CEH -->
+  <div class="ice-card cert-card">
+    <div class="ice-card-edge"></div>
+    <span class="cert-icon">🔐</span>
+    <div class="cert-name">Certified Ethical Hacker (CEH v13)</div>
+    <div class="cert-issuer">EC-Council</div>
+    <div class="cert-year">Issued JUL 2025</div>
+    <button class="cert-btn" onclick="openCert('ceh')">View Certificate</button>
+  </div>
+
+  <!-- TryHackMe JPT -->
+  <div class="ice-card cert-card">
+    <div class="ice-card-edge"></div>
+    <span class="cert-icon">🛡️</span>
+    <div class="cert-name">Junior Penetration Tester</div>
+    <div class="cert-issuer">TryHackMe</div>
+    <div class="cert-year">Issued MAY 2025</div>
+    <button class="cert-btn" onclick="openCert('jpt')">View Certificate</button>
+  </div>
+
+  <!-- CyberPeace -->
+  <div class="ice-card cert-card">
+    <div class="ice-card-edge"></div>
+    <span class="cert-icon">🌍</span>
+    <div class="cert-name">CyberPeace First Responders & Myth Busters</div>
+    <div class="cert-issuer">CyberPeace Foundation</div>
+    <div class="cert-year">Issued MAR 2025</div>
+    <button class="cert-btn" onclick="openCert('cyberpeace')">View Certificate</button>
+  </div>
+
+  <!-- Python -->
+  <div class="ice-card cert-card">
+    <div class="ice-card-edge"></div>
+    <span class="cert-icon">🐍</span>
+    <div class="cert-name">Python 3.4.3 Training</div>
+    <div class="cert-issuer">Spoken Tutorial, IIT Bombay</div>
+    <div class="cert-year">Issued APR 2025</div>
+    <button class="cert-btn" onclick="openCert('python')">View Certificate</button>
+  </div>
+
+  <!-- C Training -->
+  <div class="ice-card cert-card">
+    <div class="ice-card-edge"></div>
+    <span class="cert-icon">⚙️</span>
+    <div class="cert-name">C Programming Training</div>
+    <div class="cert-issuer">Spoken Tutorial, IIT Bombay</div>
+    <div class="cert-year">Issued MAR 2024</div>
+    <button class="cert-btn" onclick="openCert('c')">View Certificate</button>
+  </div>
+
+  <!-- Cisco Intro -->
+  <div class="ice-card cert-card">
+    <div class="ice-card-edge"></div>
+    <span class="cert-icon">🌐</span>
+    <div class="cert-name">Introduction to Cybersecurity</div>
+    <div class="cert-issuer">Cisco</div>
+    <div class="cert-year">Issued NOV 2023</div>
+    <button class="cert-btn" onclick="openCert('cisco-intro')">View Certificate</button>
+  </div>
+
+        </div>
+      </section>
+
+      <!-- ── 06 EXTRACURRICULAR ── -->
+<section class="section" id="extracurricular">
+  <div class="section-eyebrow">// 06 — Beyond the Terminal</div>
+  <h2 class="section-title">Activ<span>ities</span></h2>
+  <div class="section-divider"></div>
+  
+  <div class="extra-grid">
+
+    <!-- Hackathon / Competitions -->
+    <div class="ice-card extra-card">
+      <div class="ice-card-edge"></div>
+      <div class="extra-icon">🏆</div>
+      <div class="extra-title">Hackathon Participant</div>
+      <div class="extra-org">// CyberPeace Foundation & iDEA Hackathon</div>
+      <div class="extra-desc">
+        National finalist at CCTV Surveillance Hackathon (Top 10 / 750+ teams) and Top 10 finalist at iDEA Hackathon 2024 (Union Bank of India). Represented D-Code Unit in cyber defence and phishing challenges.
+      </div>
+    </div>
+
+    <!-- Security Research -->
+    <div class="ice-card extra-card">
+      <div class="ice-card-edge"></div>
+      <div class="extra-icon">🔭</div>
+      <div class="extra-title">Security Research</div>
+      <div class="extra-org">// Independent</div>
+      <div class="extra-desc">
+        Ongoing research in AI safety, LLM security, and phishing detection. GuardRailX is a direct output of this research.
+      </div>
+    </div>
+
+    <!-- CTF Competitions -->
+    <div class="ice-card extra-card">
+      <div class="ice-card-edge"></div>
+      <div class="extra-icon">🎯</div>
+      <div class="extra-title">CTF Competitions</div>
+      <div class="extra-org">// Various Platforms</div>
+      <div class="extra-desc">
+        Regular participant in Capture The Flag competitions. Experience in crytography, web exploitation, OSINT, reverse engineering, and problem-solving.
+      </div>
+    </div>
+
+    <!-- Technical Roles -->
+    <div class="ice-card extra-card">
+      <div class="ice-card-edge"></div>
+      <div class="extra-icon">💻</div>
+      <div class="extra-title">Technical Roles</div>
+      <div class="extra-org">// Leadership & Development</div>
+      <div class="extra-desc">
+        <strong>Technical Head</strong>, GDGoC (2025) — Leading technical initiatives and mentoring members in web & cybersecurity projects.<br>
+        <strong>Project Developer & Lead</strong>, CYSE Technical Team (2025) — Developing cybersecurity & AI-integrated projects.<br>
+        <strong>Graphics Co-Committee Member</strong>, CYSE Student Council (2024) — Designed posters, social media graphics & awareness creatives.<br>
+        <strong>Member</strong>, IIC 7.0 PR Team (2024) — Contributed to event promotions & innovation campaigns.
+      </div>
+    </div>
+
+    <!-- Cultural & Outreach -->
+    <div class="ice-card extra-card">
+      <div class="ice-card-edge"></div>
+      <div class="extra-icon">🎭</div>
+      <div class="extra-title">Cultural & Outreach</div>
+      <div class="extra-org">// Street Plays & Awareness</div>
+      <div class="extra-desc">
+        Performed Nukkad Natak (Street Play) across Mumbai (2024), focusing on social & youth-centric awareness campaigns.<br>
+        <a href="https://www.linkedin.com/posts/vaidehi-pathak-b6610a28b_cybersecurity-deepfakes-digitalawareness-activity-7253436156577468416-VfXJ?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEZRRf4BV4JfIRxRyeEqOjiZv-rTvMftJuQ" target="_blank">View LinkedIn Post</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+ <!-- ── 07 CONTACT ── -->
+<section class="section" id="contact">
+  <div class="section-eyebrow">// 07 — Open Channel</div>
+  <h2 class="section-title">Con<span>tact</span></h2>
+  <div class="section-divider"></div>
+
+  <p class="contact-intro">Available for opportunities, collaborations, and interesting problems worth solving.</p>
+
+  <div class="contact-grid">
+
+    <!-- Email Card -->
+    <div class="ice-card contact-item">
+      <div class="ice-card-edge"></div>
+      <a href="mailto:vaidehipp001@gmail.com" class="contact-link">
+        <div class="contact-icon-wrap">
+          <i class="fa-regular fa-envelope"></i>
+        </div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value">vaidehipp001@gmail.com</div>
+        </div>
+      </a>
+    </div>
+
+    <!-- LinkedIn Card -->
+    <div class="ice-card contact-item">
+      <div class="ice-card-edge"></div>
+      <a href="https://www.linkedin.com/in/vaidehi-pathak-b6610a28b/" target="_blank" class="contact-link">
+        <div class="contact-icon-wrap">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </div>
+        <div>
+          <div class="contact-label">LinkedIn</div>
+          <div class="contact-value">Vaidehi Pathak</div>
+        </div>
+      </a>
+    </div>
+
+    <!-- GitHub Card -->
+    <div class="ice-card contact-item">
+      <div class="ice-card-edge"></div>
+      <a href="https://github.com/vaidehipathak" target="_blank" class="contact-link">
+        <div class="contact-icon-wrap">
+          <i class="fa-brands fa-github"></i>
+        </div>
+        <div>
+          <div class="contact-label">GitHub</div>
+          <div class="contact-value">vaidehipathak</div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Location Card -->
+    <div class="ice-card contact-item">
+      <div class="ice-card-edge"></div>
+      <div class="contact-link">
+        <div class="contact-icon-wrap">
+          <i class="fa-solid fa-location-dot"></i>
+        </div>
+        <div>
+          <div class="contact-label">Location</div>
+          <div class="contact-value">Mumbai, India</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+      <!-- ── 08 TERMINAL ── -->
+      <section class="section section-top" id="terminal-section" style="padding-bottom:120px;">
+        <div class="section-eyebrow">// 08 — Direct Access</div>
+        <h2 class="section-title">Ter<span>minal</span></h2>
+        <div class="section-divider"></div>
+        <p class="terminal-hint">Interactive shell — type <span class="hint-cmd">help</span> to see available commands</p>
+
+        <div class="terminal-wrap">
+          <div class="terminal-titlebar">
+            <div class="term-dot dot-red"></div>
+            <div class="term-dot dot-yellow"></div>
+            <div class="term-dot dot-green"></div>
+            <div class="terminal-title">//SECURE SHELL</div>
+          </div>
+          <div class="terminal-body" id="termBody">
+            <span class="term-line term-dim">Terminal — Authenticated Session</span>
+            <span class="term-line term-dim">Type <span class="term-cyan">help</span> for available commands. All sessions are logged.</span>
+            <span class="term-line"> </span>
+          </div>
+          <div class="terminal-input-row">
+            <span class="term-prompt-label">visitor@portfolio:~$&nbsp;</span>
+            <input class="term-input" id="termInput" type="text" autocomplete="off" spellcheck="false" placeholder="type a command...">
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="main.js"></script>
+  <!-- Certificate Modal -->
+<div id="cert-modal" class="cert-modal">
+  <span class="cert-close" onclick="closeCert()">&times;</span>
+  <img id="cert-image" class="cert-modal-content">
+</div>
+</body>
+</html>
