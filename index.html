@@ -123,7 +123,7 @@
 
       <!-- Resume Download Section -->
       <div class="resume-zone" style="margin-top: 20px; padding: 0 10px;">
-        <a href="resume.pdf" download class="btn-ice" style="width: 100%; justify-content: center; gap: 10px;">
+        <a href="resume.pdf" target="_blank" class="btn-ice" style="width: 100%; justify-content: center; gap: 10px;">
           <i class="fa-solid fa-file-pdf"></i>
           <span>DOWNLOAD RESUME</span>
         </a>
@@ -512,64 +512,65 @@
         <div class="cert-grid">
 
   <!-- CEH -->
-  <div class="ice-card cert-card">
-    <div class="ice-card-edge"></div>
-    <span class="cert-icon">🔐</span>
-    <div class="cert-name">Certified Ethical Hacker (CEH v13)</div>
-    <div class="cert-issuer">EC-Council</div>
-    <div class="cert-year">Issued JUL 2025</div>
-    <button class="cert-btn" onclick="openCert('ceh')">View Certificate</button>
-  </div>
+<div class="ice-card cert-card">
+  <div class="ice-card-edge"></div>
+  <span class="cert-icon">🔐</span>
+  <div class="cert-name">Certified Ethical Hacker (CEH v13)</div>
+  <div class="cert-issuer">EC-Council</div>
+  <div class="cert-year">Issued JUL 2025</div>
+  <button class="cert-btn" onclick="openCert('ceh')">View Certificate</button>
+</div>
 
-  <!-- TryHackMe JPT -->
-  <div class="ice-card cert-card">
-    <div class="ice-card-edge"></div>
-    <span class="cert-icon">🛡️</span>
-    <div class="cert-name">Junior Penetration Tester</div>
-    <div class="cert-issuer">TryHackMe</div>
-    <div class="cert-year">Issued MAY 2025</div>
-    <button class="cert-btn" onclick="openCert('jpt')">View Certificate</button>
-  </div>
+<!-- TryHackMe JPT -->
+<div class="ice-card cert-card">
+  <div class="ice-card-edge"></div>
+  <span class="cert-icon">🛡️</span>
+  <div class="cert-name">Junior Penetration Tester</div>
+  <div class="cert-issuer">TryHackMe</div>
+  <div class="cert-year">Issued MAY 2025</div>
+  <button class="cert-btn" onclick="openCert('jpt')">View Certificate</button>
+</div>
 
-  <!-- CyberPeace -->
-  <div class="ice-card cert-card">
-    <div class="ice-card-edge"></div>
-    <span class="cert-icon">🌍</span>
-    <div class="cert-name">CyberPeace First Responders & Myth Busters</div>
-    <div class="cert-issuer">CyberPeace Foundation</div>
-    <div class="cert-year">Issued MAR 2025</div>
-    <button class="cert-btn" onclick="openCert('cyberpeace')">View Certificate</button>
-  </div>
+<!-- FE Rank 1 -->
+<div class="ice-card cert-card">
+  <div class="ice-card-edge"></div>
+  <span class="cert-icon">🏆</span>
+  <div class="cert-name">Rank 1 — FE Engineering 2023 (Cyber Security Dept)</div>
+  <div class="cert-issuer">SAKEC</div>
+  <div class="cert-year">Issued JULY 2025</div>
+  <button class="cert-btn" onclick="openCert('fe')">View Certificate</button>
+</div>
 
-  <!-- Python -->
-  <div class="ice-card cert-card">
-    <div class="ice-card-edge"></div>
-    <span class="cert-icon">🐍</span>
-    <div class="cert-name">Python 3.4.3 Training</div>
-    <div class="cert-issuer">Spoken Tutorial, IIT Bombay</div>
-    <div class="cert-year">Issued APR 2025</div>
-    <button class="cert-btn" onclick="openCert('python')">View Certificate</button>
-  </div>
+<!-- Python -->
+<div class="ice-card cert-card">
+  <div class="ice-card-edge"></div>
+  <span class="cert-icon">🐍</span>
+  <div class="cert-name">Python Training</div>
+  <div class="cert-issuer">Spoken Tutorial · IIT Bombay</div>
+  <div class="cert-year">Issued APR 2025</div>
+  <button class="cert-btn" onclick="openCert('python')">View Certificate</button>
+</div>
 
-  <!-- C Training -->
-  <div class="ice-card cert-card">
-    <div class="ice-card-edge"></div>
-    <span class="cert-icon">⚙️</span>
-    <div class="cert-name">C Programming Training</div>
-    <div class="cert-issuer">Spoken Tutorial, IIT Bombay</div>
-    <div class="cert-year">Issued MAR 2024</div>
-    <button class="cert-btn" onclick="openCert('c')">View Certificate</button>
-  </div>
+<!-- Java -->
+<div class="ice-card cert-card">
+  <div class="ice-card-edge"></div>
+  <span class="cert-icon">☕</span>
+  <div class="cert-name">Java Programming Training</div>
+  <div class="cert-issuer">Infosys</div>
+  <div class="cert-year">Issued MAR 2024</div>
+  <button class="cert-btn" onclick="openCert('java')">View Certificate</button>
+</div>
 
-  <!-- Cisco Intro -->
-  <div class="ice-card cert-card">
-    <div class="ice-card-edge"></div>
-    <span class="cert-icon">🌐</span>
-    <div class="cert-name">Introduction to Cybersecurity</div>
-    <div class="cert-issuer">Cisco</div>
-    <div class="cert-year">Issued NOV 2023</div>
-    <button class="cert-btn" onclick="openCert('cisco-intro')">View Certificate</button>
-  </div>
+<!-- KJSSE CTF 
+<div class="ice-card cert-card">
+  <div class="ice-card-edge"></div>
+  <span class="cert-icon">🏴‍☠️</span>
+  <div class="cert-name">KJSSE CTF 3.0 Participation</div>
+  <div class="cert-issuer">KJSSE</div>
+  <div class="cert-year">Issued MAR 2026</div>
+  <button class="cert-btn" onclick="openCert('kjsse')">View Certificate</button>
+</div>
+-->
 
         </div>
       </section>
@@ -742,11 +743,65 @@
     </main>
   </div>
 
-  <script src="main.js"></script>
+  
   <!-- Certificate Modal -->
 <div id="cert-modal" class="cert-modal">
   <span class="cert-close" onclick="closeCert()">&times;</span>
   <img id="cert-image" class="cert-modal-content">
 </div>
+
+<!-- ═══════════════════════════════════════════
+     CYBER ASSISTANT BUBBLE
+════════════════════════════════════════════ -->
+
+<!-- Toggle button -->
+<button class="ca-trigger" id="caTrigger" aria-label="Open Cyber Assistant">
+  <span class="ca-trigger-icon">◈</span>
+  <span class="ca-trigger-ping"></span>
+</button>
+
+<!-- Chat panel -->
+<div class="ca-panel" id="caPanel" aria-hidden="true">
+
+  <!-- Header -->
+  <div class="ca-header">
+    <div class="ca-header-left">
+      <span class="ca-status-dot"></span>
+      <div>
+        <div class="ca-title">CYBER ASSISTANT</div>
+        <div class="ca-subtitle">// Ask about Vaidehi</div>
+      </div>
+    </div>
+    <button class="ca-close" id="caClose" aria-label="Close">✕</button>
+  </div>
+
+  <!-- Message feed -->
+  <div class="ca-body" id="caBody"></div>
+
+  <!-- Input row -->
+  <div class="ca-input-row">
+    <span class="ca-prompt">❯&nbsp;</span>
+    <input
+      class="ca-input"
+      id="caInput"
+      type="text"
+      autocomplete="off"
+      spellcheck="false"
+      placeholder="type a command or ask anything..."
+    >
+  </div>
+
+  <!-- Quick chips -->
+  <div class="ca-chips" id="caChips">
+    <button class="ca-chip" data-cmd="help">help</button>
+    <button class="ca-chip" data-cmd="skills">skills</button>
+    <button class="ca-chip" data-cmd="projects">projects</button>
+    <button class="ca-chip" data-cmd="internships">internships</button>
+    <button class="ca-chip" data-cmd="contact">contact</button>
+    <button class="ca-chip" data-cmd="whoami">whoami</button>
+  </div>
+
+</div>
+<script src="main.js"></script>
 </body>
 </html>

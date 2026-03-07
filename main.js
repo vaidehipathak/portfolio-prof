@@ -209,14 +209,436 @@
 /* ─────────────────────────────────────────────────────────────
    5. CERTIFICATE MODAL
 ───────────────────────────────────────────────────────────── */
-window.openCert = function(cert) {
-  const modal = document.getElementById('cert-modal');
-  const img = document.getElementById('cert-image');
-  const certImages = { ceh:'images/ceh.jpg', jpt:'images/jpt.jpg', cyberpeace:'images/cyberpeace.jpg', python:'images/python.jpg', c:'images/c.jpg', 'cisco-intro':'images/cisco-intro.jpg' };
-  img.src = certImages[cert] || '';
-  modal.style.display = 'block';
-};
 window.closeCert = function() { document.getElementById('cert-modal').style.display = 'none'; };
+
+// Close modal when clicking outside
+document.getElementById('cert-modal').addEventListener('click', function(e) {
+  if (e.target === this) {
+    this.style.display = 'none';
+  }
+});
+
+/* ============================================================
+   CYBER ASSISTANT — main.js addition
+   Paste at the bottom of your existing main.js
+   ============================================================ */
+
+(function initCyberAssistant() {
+  const trigger  = document.getElementById('caTrigger');
+  const panel    = document.getElementById('caPanel');
+  const closeBtn = document.getElementById('caClose');
+  const body     = document.getElementById('caBody');
+  const input    = document.getElementById('caInput');
+  const chips    = document.getElementById('caChips');
+
+  if (!trigger || !panel || !input) return;
+
+  /* ── OPEN / CLOSE ── */
+  let isOpen = false;
+
+  function open() {
+    isOpen = true;
+    panel.classList.add('open');
+    panel.setAttribute('aria-hidden', 'false');
+    trigger.style.opacity = '0.5';
+    setTimeout(() => input.focus(), 320);
+    if (body.children.length === 0) showWelcome();
+  }
+
+  function close() {
+    isOpen = false;
+    panel.classList.remove('open');
+    panel.setAttribute('aria-hidden', 'true');
+    trigger.style.opacity = '1';
+  }
+
+  trigger.addEventListener('click', () => isOpen ? close() : open());
+  closeBtn.addEventListener('click', close);
+
+  // Close on Escape
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && isOpen) close();
+  });
+
+  /* ── QUICK CHIPS ── */
+  chips.addEventListener('click', e => {
+    const chip = e.target.closest('.ca-chip');
+    if (!chip) return;
+    run(chip.dataset.cmd);
+  });
+
+  /* ── SEND ON ENTER ── */
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      const val = input.value.trim();
+      input.value = '';
+      if (val) run(val);
+    }
+  });
+
+  /* ── RENDER HELPERS ── */
+  function addMsg(role, text) {
+    const wrap   = document.createElement('div');
+    wrap.className = `ca-msg ${role}`;
+
+    const sender = document.createElement('span');
+    sender.className = 'ca-sender';
+    sender.textContent = role === 'user' ? 'you' : 'assistant';
+
+    const bubble = document.createElement('div');
+    bubble.className = 'ca-bubble';
+    bubble.innerHTML = text; // allows spans/links
+
+    wrap.appendChild(sender);
+    wrap.appendChild(bubble);
+    body.appendChild(wrap);
+    body.scrollTop = body.scrollHeight;
+    return wrap;
+  }
+
+  function showTyping() {
+    const wrap   = document.createElement('div');
+    wrap.className = 'ca-msg bot ca-typing';
+    const sender = document.createElement('span');
+    sender.className = 'ca-sender';
+    sender.textContent = 'assistant';
+    const bubble = document.createElement('div');
+    bubble.className = 'ca-bubble';
+    bubble.innerHTML = '<div class="ca-dot"></div><div class="ca-dot"></div><div class="ca-dot"></div>';
+    wrap.appendChild(sender);
+    wrap.appendChild(bubble);
+    body.appendChild(wrap);
+    body.scrollTop = body.scrollHeight;
+    return wrap;
+  }
+
+  function reply(text, delay = 520) {
+    const t = showTyping();
+    setTimeout(() => {
+      t.remove();
+      addMsg('bot', text);
+    }, delay);
+  }
+
+  function showWelcome() {
+    addMsg('bot',
+      `<span style="color:var(--ice-cyan)">CYBER ASSISTANT ONLINE</span>\n` +
+      `I know everything about Vaidehi.\n` +
+      `Type a command or ask naturally.\n` +
+      `Try: <span style="color:var(--ice-cyan)">help</span>`
+    );
+  }
+
+  /* ── KNOWLEDGE BASE ── */
+  const KB = {
+  
+
+    hi: `<span style="color:var(--ice-cyan)">Hello 👋</span>
+Nice to meet you!
+
+I'm Vaidehi's Cyber Assistant.
+
+You can ask me about:
+skills · projects · internships · research · resume
+
+Type <span style="color:var(--ice-cyan)">help</span> to see everything I know.`,
+
+thanks: `<span style="color:var(--ice-cyan)">You're welcome!</span>
+Happy to help.
+
+If you'd like to explore more about Vaidehi, try:
+skills · projects · internships · research`,
+
+bye: `<span style="color:var(--ice-cyan)">Goodbye 👋</span>
+Thanks for visiting Vaidehi's portfolio.
+
+Feel free to connect anytime:
+LinkedIn · GitHub · Email`,
+
+goodnight: `<span style="color:var(--ice-cyan)">Good night 🌙</span>
+Hope you have a great day ahead.
+
+If you're reviewing Vaidehi's portfolio, feel free to explore:
+projects · skills · internships`,
+
+    whoami: `<span style="color:var(--ice-cyan)">Vaidehi Pathak</span>
+
+I’m a third-year student persuing BTech in Cybersecurity with Honours in AIML (GPA: 9.8) who enjoys understanding how systems work, breaking them down, and building them back stronger.  
+
+My interests sit at the intersection of <span style="color:var(--ice-cyan)">Cybersecurity, AI/ML, and Development</span>. I enjoy building practical security tools, experimenting with intelligent detection systems, and exploring how machine learning can strengthen cyber defence.
+
+I’m also <span style="color:var(--ice-cyan)">CEH v13 certified</span> and actively spend time solving CTF challenges, building security-focused projects, and researching new attack and defence techniques.
+
+Highlights:
+• Top 10 Finalist — iDEA Hackathon (Union Bank of India)  
+• Top 10 Finalist — National CCTV Security Hackathon  
+• Cyber Security Intern — Maharashtra Cyber
+
+<span style="color:var(--ice-cyan)">Focus Areas</span>  
+AI-driven cyber defence · red teaming · security tooling`,
+
+    skills: `<span style="color:var(--ice-cyan)">// Skills & Technologies</span>
+
+<span style="color:var(--ice-cyan)">Programming & Scripting Languages</span>
+Java · C · Python · JavaScript · Bash
+
+<span style="color:var(--ice-cyan)">Web Development</span>
+HTML · CSS · JavaScript · Next.js · Django · PostgreSQL
+
+<span style="color:var(--ice-cyan)">Development Tools</span>
+Docker · Git · GitHub
+
+<span style="color:var(--ice-cyan)">Cybersecurity Tools</span>
+Wireshark · Nmap · Burp Suite · Metasploit · Kali Linux · TryHackMe (Top 3%)
+
+<span style="color:var(--ice-cyan)">AI / ML Tools</span>
+Google Colab · NumPy · Pandas · Matplotlib · Scikit-learn · Hugging Face
+
+<span style="color:var(--ice-cyan)">Core Concepts</span>
+Operating Systems · Networking · Ethical Hacking · Algorithms · DBMS
+
+<span style="color:var(--ice-cyan)">CTF Specializations</span>
+Reverse Engineering · OSINT · Pwn · Cryptography · Forensics
+
+<span style="color:var(--ice-cyan)">Soft Skills</span>
+Teamwork · Problem Solving · Analytical Thinking · Research · Time Management`,
+
+    projects: `<span style="color:var(--ice-cyan)">// Projects</span>
+01  CCTV Hackathon    — Cyber defence · Top 10 nationally (Consolation Prize, CyberPeace Foundation, MHA, GOI)
+02  The Phishers      — AI phishing detection platform (Top 10 Finalist, iDEA Hackathon)
+03  AwareX            — AI security awareness platform
+04  GuardRailX        — LLM safety governance layer
+05  Swiss Army Knife  — OSINT & red teaming toolkit
+
+Type a project name for details.
+e.g. <span style="color:var(--ice-cyan)">the phishers</span>`,
+
+    internships: `<span style="color:var(--ice-cyan)">// Experience</span>
+
+<span style="color:var(--ice-cyan)">Red Team Intern</span>
+CyberAries Pvt Ltd  
+FEB 2026 — PRESENT · Remote  
+Offensive security operations including reconnaissance, exploitation testing, and vulnerability validation.  
+Assisting in simulated attack scenarios and structured red team reporting.
+
+<span style="color:var(--ice-cyan)">Cyber Security Intern</span>
+Maharashtra Cyber  
+JAN 2026 — PRESENT · On-Site  
+Working on real-world cybersecurity operations and security analysis in a government cyber cell environment.
+
+<span style="color:var(--ice-cyan)">Technical Head</span>
+GDGoC — Google Developer Group On Campus, SAKEC  
+SEP 2025 — PRESENT  
+Leading technical initiatives, organizing development workshops, and supporting the campus developer community.
+
+<span style="color:var(--ice-cyan)">Project Intern</span>
+CyberPeace Foundation  
+AUG 2025 — PRESENT · Remote  
+Contributing to cybersecurity awareness and research-driven initiatives while leading structured security projects.
+
+<span style="color:var(--ice-cyan)">Red Team Analyst (Intern)</span>
+DeepCytes Cyber Labs (UK)  
+JUL 2025 — DEC 2025 · Hybrid  
+Performed web application VAPT, identified security weaknesses, and documented findings in professional reports.`,
+
+    contact: `<span style="color:var(--ice-cyan)">// Contact Channels</span>
+Email     vaidehipp001@gmail.com
+LinkedIn  https://www.linkedin.com/in/vaidehi-pathak-b6610a28b/
+GitHub    https://github.com/vaidehipathak
+PGP key available on request`,
+
+    ctf: `<span style="color:var(--ice-cyan)">// CTF & Competitions</span>
+Regular CTF participant
+Specialties: web exploitation · OSINT · reverse engineering
+Platform: [TryHackMe(Top 3%) — https://tryhackme.com/p/pingwin1]`,
+
+    research: `<span style="color:var(--ice-cyan)">// Research Interests</span>
+- LLM safety & prompt injection defence (→ GuardRailX)
+- AI-driven phishing detection (→ The Phishers)
+- Red team automation & OSINT tooling (→ Swiss Army Knife)
+- Deepfake & media manipulation detection (→ AwareX)
+- Zero-trust architecture for IoT / CCTV infrastructure`,
+
+    resume: `<span style="color:var(--ice-cyan)">// Resume</span>
+Download: <span style="color:rgba(200,238,255,0.7)">/assets/resume.pdf</span>
+Or type <span style="color:var(--ice-cyan)">internships</span> · <span style="color:var(--ice-cyan)">skills</span> · <span style="color:var(--ice-cyan)">projects</span>
+to explore interactively.`,
+
+    coffee: `<span style="color:var(--ice-cyan)">☕ Coffee detected.</span>
+
+Cybersecurity research running at full power.
+
+System status:
+Recon modules: active
+Threat analysis: running
+Productivity: boosted`,
+
+    sudo: `<span style="color:var(--ice-cyan)">Access denied.</span>
+
+Nice try though.
+
+Unauthorized intrusion attempts against NASA are logged.
+
+Returning to safe mode...`,
+
+    help: `<span style="color:var(--ice-cyan)">// Available Commands</span>
+whoami       → identity card
+skills       → full tech stack
+projects     → all projects
+internships  → work experience
+research     → research areas
+ctf          → CTF & competitions
+contact      → contact channels
+resume       → download resume
+
+Or ask naturally:
+"what projects did you build?"
+"how do i contact you?"`,
+
+    /* ── PROJECT DETAIL PAGES ── */
+    'the phishers': `<span style="color:var(--ice-cyan)">// The Phishers</span>
+AI-powered phishing detection & response platform.
+
+- URL classification using ML models
+- Visual inspection & static analysis
+- Risk scoring & verdict generation
+- Automated takedown email workflows
+- Centralised investigation dashboard
+
+Stack: Python · Django · ML · PostgreSQL · REST API`,
+
+    'swiss army knife': `<span style="color:var(--ice-cyan)">// Swiss Army Knife</span>
+Modular OSINT & red teaming toolkit.
+
+- Information gathering & recon modules
+- CTF utility suite
+- Network scanning integration
+- Extensible plug-in architecture
+
+Stack: Python · Django · Nmap · OSINT APIs`,
+
+    awarex: `<span style="color:var(--ice-cyan)">// AwareX</span>
+AI awareness & security education platform.
+
+- Interactive AI risk analysis modules
+- Deepfake & media manipulation awareness
+- Privacy & AI misuse detection concepts
+- Built for students, educators, general users
+
+Stack: React · Vite · Django · Node.js · AI · PostgreSQL`,
+
+    guardrailx: `<span style="color:var(--ice-cyan)">// GuardRailX</span>
+Modular AI governance layer for LLMs.
+
+Risk vectors monitored:
+  Prompt injection · PII leakage
+  Toxicity · Bias · Misinformation
+
+Actions: ALLOW / SANITIZE / BLOCK
+Trust Dashboard: jailbreak rate · compliance coverage
+
+Stack: Python · FastAPI · LLM APIs · Policy Engine`,
+
+    'cctv': `<span style="color:var(--ice-cyan)">// CCTV Hackathon (D-Code Unit)</span>
+Top 12 Finalist — CyberPeace Foundation Hackathon 2.0
+Selected from 750+ teams · National Finale, New Delhi
+
+Implemented:
+  VPN/TLS comm · IDS/IPS · RBAC
+  Secure firmware · Zero-Trust architecture
+  Threat intelligence integration
+  Mock attack simulations`,
+  };
+
+  /* ── NATURAL LANGUAGE MAPPINGS ── */
+  const NL_MAP = [
+    { patterns: ['hi','hello','hey','heyy','yo','sup'], key: 'hi' },
+    { patterns: ['thanks','thank you','thx','ty'], key: 'thanks' },
+    { patterns: ['bye','goodbye','see you','cya'], key: 'bye' },
+    { patterns: ['good night','gn'], key: 'goodnight' },
+    { patterns: ['coffee','caffeine','espresso','latte'], key: 'coffee' },
+    { patterns: ['sudo hack nasa','hack nasa','nasa hack','sudo'], key: 'sudo' },
+    { patterns: ['who are you', 'who is vaidehi', 'tell me about', 'about yourself', 'introduce'], key: 'whoami' },
+    { patterns: ['skill', 'tech', 'language', 'framework', 'stack', 'know', 'tools', 'work with'], key: 'skills' },
+    { patterns: ['project', 'built', 'made', 'created', 'work', 'portfolio'], key: 'projects' },
+    { patterns: ['intern', 'experience', 'job', 'work history', 'employment', 'deepcytes', 'maharashtra'], key: 'internships' },
+    { patterns: ['contact', 'reach', 'email', 'linkedin', 'hire', 'connect', 'message'], key: 'contact' },
+    { patterns: ['ctf', 'hackathon', 'competition', 'capture the flag', 'challenge'], key: 'ctf' },
+    { patterns: ['research', 'interest', 'study', 'topic', 'working on'], key: 'research' },
+    { patterns: ['resume', 'cv', 'download'], key: 'resume' },
+    { patterns: ['phisher', 'phishing'], key: 'the phishers' },
+    { patterns: ['swiss', 'osint', 'knife', 'red team tool'], key: 'swiss army knife' },
+    { patterns: ['awarex', 'aware', 'awareness', 'education'], key: 'awarex' },
+    { patterns: ['guardrail', 'llm', 'ai safety', 'governance'], key: 'guardrailx' },
+    { patterns: ['cctv', 'surveillance', 'hackathon', 'cyber defence', 'dcode', 'd-code'], key: 'cctv' },
+  ];
+
+  /* ── COMMAND RUNNER ── */
+  function run(raw) {
+    const text = raw.trim();
+    if (!text) return;
+
+    addMsg('user', text);
+
+    const lower = text.toLowerCase();
+
+    // 1. Direct command match
+    if (KB[lower]) { reply(KB[lower]); return; }
+
+    // 2. Natural language match
+    for (const rule of NL_MAP) {
+      if (rule.patterns.some(p => lower.includes(p))) {
+        reply(KB[rule.key]);
+        return;
+      }
+    }
+
+    // 3. Fallback
+    reply(
+      `Command not recognised: <span style="color:rgba(220,100,100,0.7)">${escHtml(text)}</span>\n` +
+      `Type <span style="color:var(--ice-cyan)">help</span> to see what I know.`
+    );
+  }
+
+  function escHtml(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  // Make function globally accessible
+  window.openCert = function(cert) {
+    console.log('openCert called with:', cert);
+    const certs = {
+      ceh: "certs/ECC-CEH-Certificate.pdf",
+      jpt: "certs/thm_jr_pentester.pdf",
+      fe: "certs/fe_rank1_award.jpg",
+      python: "certs/python_spoken_tut.pdf",
+      java: "certs/java_infosys.pdf",
+      kjsse: "certs/KJSSE_CTF_3.0_cert.pdf"
+    };
+
+    const filePath = certs[cert];
+    console.log('File path:', filePath);
+    if (!filePath) {
+      console.log('No file path found for:', cert);
+      return;
+    }
+
+    // Check if it's an image file
+    if (filePath.toLowerCase().endsWith('.jpg') || filePath.toLowerCase().endsWith('.jpeg') || filePath.toLowerCase().endsWith('.png')) {
+      // Show image in modal
+      console.log('Opening image in modal');
+      const modal = document.getElementById('cert-modal');
+      const img = document.getElementById('cert-image');
+      img.src = filePath;
+      modal.style.display = 'block';
+    } else {
+      // Open PDF in new tab
+      console.log('Opening PDF in new tab');
+      window.open(filePath, "_blank");
+    }
+  };
+
+})();
 
 /* ─────────────────────────────────────────────
    DECODE TARGET:
