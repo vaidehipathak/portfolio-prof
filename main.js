@@ -608,6 +608,7 @@ Implemented:
   window.openCert = function(cert) {
     console.log('openCert called with:', cert);
     const certs = {
+      security: "certs/compTIA Security+.pdf",
       ceh: "certs/ECC-CEH-Certificate.pdf",
       jpt: "certs/thm_jr_pentester.pdf",
       fe: "certs/fe_rank1_award.jpg",
